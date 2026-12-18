@@ -1,0 +1,71 @@
+{
+  "status": "complete",
+  "root": "runs/experiments/qoi_directional_factorial_v2",
+  "question": "Does the directional metric gain come from its endpoint definition, transporting sensitivity through the teacher flow, or their interaction?",
+  "factors": {
+    "endpoint": ["ground-truth image", "teacher-predicted endpoint"],
+    "transport": ["none", "frozen-teacher discrete Euler adjoint"],
+    "arms": {
+      "static": "GT endpoint, no transport; existing implementation",
+      "gt_adjoint": "GT endpoint sensitivity transported through teacher flow",
+      "teacher_static": "Teacher endpoint sensitivity without transport",
+      "adjoint": "Teacher endpoint sensitivity transported through teacher flow; existing implementation"
+    }
+  },
+  "controls": {
+    "baseline": "Unweighted linear x/6 image CFM",
+    "matched_seeds": [2027, 2028],
+    "epochs": 30,
+    "updates_per_arm": 7200,
+    "same_train_only_rho": true,
+    "rho_calibration": "One shared rho set by the largest median output-gradient pressure across all four arms",
+    "time_weighting": false,
+    "validation_checkpoint_selection": "Unweighted image velocity MSE",
+    "evaluation": {
+      "split": "validation",
+      "noise_repeats": 5,
+      "draws": 16,
+      "ode_steps": 16,
+      "seed": 7813
+    }
+  },
+  "primary_metrics": [
+    "QoI ratio MAE and CRPS",
+    "Target and reference activity MAE and signed bias",
+    "Mean and individual-draw full-FOV image MAE",
+    "Expected-sinogram Poisson deviance",
+    "Far-background activity",
+    "QoI interval coverage and width"
+  ],
+  "interpretation_limits": [
+    "The case- and endpoint-dependent supervised metric can change the learned conditional target.",
+    "A two-seed validation ablation does not establish clinical utility or posterior correctness.",
+    "The factorial contrasts isolate the chosen metric construction, not every possible endpoint/transport definition.",
+    "The teacher bank construction cost is reported separately from student training."
+  ],
+  "test_evaluated": false,
+  "baseline_changed": false,
+  "result_summary": {
+    "best_qoi_arm": "static",
+    "two_seed_mean_qoi_mae": {
+      "baseline": 0.4147,
+      "static": 0.2804,
+      "gt_adjoint": 0.3145,
+      "teacher_static": 0.3027,
+      "adjoint": 0.3120
+    },
+    "main_effect_transport_qoi_mae_increase": {
+      "seed2027": 0.0220,
+      "seed2028": 0.0214
+    },
+    "nominal90_coverage_remains_miscalibrated": true,
+    "physics_evaluation_scope": "Expected/observed sinogram deviance and far-background activity use cached posterior means at repeat0 only."
+  },
+  "summary_files": [
+    "runs/experiments/qoi_directional_factorial_v2/factorial_overall_summary.csv",
+    "runs/experiments/qoi_directional_factorial_v2/factorial_summary.csv",
+    "runs/experiments/qoi_directional_factorial_v2/factorial_by_subject.csv",
+    "runs/experiments/qoi_directional_factorial_v2/factorial_contrasts.csv",
+    "runs/experiments/qoi_directional_factorial_v2/factorial_physics_summary.csv"
+  ]
+}

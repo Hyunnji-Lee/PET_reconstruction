@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+
+# Large/private input data and generated experiment artifacts
+/data/
+/runs/
+
+# Historical snapshots and generated source/result bundles
+/archive/
+/exports/
+
+# Local editor and environment files
+.venv/
+venv/
+.env
+.idea/
+.vscode/
+ 
+ # Except for diagnostics scripts
+/scripts/diagnostics/

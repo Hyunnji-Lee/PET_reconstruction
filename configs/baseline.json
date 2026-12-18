@@ -1,0 +1,69 @@
+{
+  "name": "osem_cfm_roi_free",
+  "status": "frozen_reference",
+  "data_root": "data/processed/brainweb_pet2d_torchradon128_count20_split1622_lesion12mm",
+  "checkpoint": "runs/baseline/best.pt",
+  "best_epoch": 12,
+  "total_epochs": 30,
+  "run": "runs/baseline",
+  "evaluation": "runs/baseline/evaluation_validation_paired",
+  "comparison": "runs/comparisons/osem_roi_free_total30",
+  "model": {
+    "base_channels": 32,
+    "conditioning": "global-osem",
+    "source_distribution": "osem",
+    "source_noise_std": 1.0,
+    "activity_scale": 6.0,
+    "osem_iterations": 10,
+    "osem_subsets": 6,
+    "weighting": "none"
+  },
+  "training": {
+    "epochs": 30,
+    "batch_size": 32,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0001,
+    "seed": 2027,
+    "physical_gpu": 0,
+    "conda_environment": "pytorch"
+  },
+  "evaluation_settings": {
+    "split": "validation",
+    "max_repeats": 5,
+    "samples_per_observation": 8,
+    "ode_steps": 16,
+    "seed": 7813
+  },
+  "dataset": {
+    "subject_split": [
+      16,
+      2,
+      2
+    ],
+    "cases_by_split": {
+      "train": 7680,
+      "validation": 48,
+      "test": 48
+    },
+    "image_size": [
+      128,
+      128
+    ],
+    "sinogram_size": [
+      90,
+      128
+    ],
+    "lesion_diameter_mm": 12,
+    "count_fraction": 0.2,
+    "psf_fwhm_mm": 4.0,
+    "gt": "Unblurred activity",
+    "test_evaluated": false
+  },
+  "notes": [
+    "Best at epoch12 retained after training through epoch30.",
+    "Known simulator attenuation and acquisition scale are used by OSEM.",
+    "ROI annotations are for training weighting/evaluation only; baseline inference is ROI-free.",
+    "Comparison images use 8-draw posterior means, not individual draws."
+  ],
+  "training_history": "runs/baseline/history"
+}

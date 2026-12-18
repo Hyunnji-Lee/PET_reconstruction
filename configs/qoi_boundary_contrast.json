@@ -1,0 +1,85 @@
+{
+  "metric_family": "qoi_boundary",
+  "status": "prepared",
+  "data_root": "data/processed/brainweb_pet2d_torchradon128_count20_split1622_lesion12mm",
+  "validation_data_root": "data/processed/brainweb_pet2d_validation60_torchradon128_count20",
+  "training_cases": 7680,
+  "validation_cases": 960,
+  "epochs": 20,
+  "seeds": [
+    2027,
+    2028
+  ],
+  "batch_size": 32,
+  "learning_rate": 0.0002,
+  "weight_decay": 0.0001,
+  "rho": 0.0007315915465096912,
+  "boundary_weight": 0.0011188722172330292,
+  "boundary_output_gradient_ratio_target": 0.25,
+  "calibration_boundary_median": 223.43927764892578,
+  "calibration_train_cases": 384,
+  "teacher": "runs/experiments/qoi_time_structure/A_seed2027/best.pt",
+  "teacher_epoch": 13,
+  "bank_path": "runs/experiments/qoi_boundary_contrast/boundary_bank.pt",
+  "bank_groups": 1920,
+  "bank_patches_per_group": 32,
+  "queries_per_case_update": 8,
+  "query_scales_sigma_pixels": [
+    1.0,
+    2.0
+  ],
+  "query_patch_sizes": [
+    5,
+    9
+  ],
+  "exclude_target_dilation_pixels": 4,
+  "weights": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "task_budget_scale": 1.0,
+  "arms": {
+    "A": "Pixel FM MSE",
+    "B": "Pixel FM MSE + lambda boundary",
+    "C": "Existing static QoI blend",
+    "D": "Existing static QoI blend + same lambda boundary"
+  },
+  "arm_labels": {
+    "A": "baseline",
+    "B": "boundary",
+    "C": "qoi",
+    "D": "joint"
+  },
+  "physical_gpus": [
+    0,
+    3
+  ],
+  "concurrency": 2,
+  "time_weighting": false,
+  "adjoint": false,
+  "gt_used_for_training_metric": true,
+  "roi_used_for_inference": false,
+  "selection": "Minimum unweighted FM MSE on all960 expanded validation cases, fixed saved count observations",
+  "evaluation": "validation960cases x5Poisson repeats x16draws Euler16; no test",
+  "gate": {
+    "qoi_mae_max_ratio": 1.02,
+    "qoi_crps_max_ratio": 1.02,
+    "boundary_mae_strictly_lower": true,
+    "lesion_voxel_mae_max_ratio": 1.0,
+    "full_mae_max_ratio": 1.02,
+    "expected_deviance_max_ratio": 1.05,
+    "draw_brain_mae_max_ratio": 1.02,
+    "normal_peak_offset_max_ratio": 1.02
+  },
+  "limits": [
+    "GT-dependent metric may alter the population conditional velocity target",
+    "Static local readout is not an exact downstream ODE endpoint constraint",
+    "Output-gradient calibration does not match parameter gradients or Adam updates",
+    "Same two repeatedly used validation subjects; no test generalization claim"
+  ],
+  "root": "runs/experiments/qoi_boundary_contrast",
+  "tests_passed": 74,
+  "training_started": true
+}

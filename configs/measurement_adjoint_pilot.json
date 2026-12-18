@@ -1,0 +1,58 @@
+{
+  "name": "mask_free_measurement_adjoint_pilot",
+  "data_root": "data/processed/brainweb_pet2d_torchradon128_count20_split1622_lesion12mm",
+  "count_split_root": "runs/experiments/measurement_adjoint_pilot/count_splits",
+  "run_root": "runs/experiments/measurement_adjoint_pilot",
+  "split": {
+    "input_fraction": 0.8,
+    "heldout_fraction": 0.2,
+    "seed": 62419,
+    "splits": ["train", "validation"]
+  },
+  "model": {
+    "activity_scale": 6.0,
+    "source_noise_std": 1.0,
+    "base_channels": 32,
+    "osem_iterations": 10,
+    "osem_subsets": 6
+  },
+  "training": {
+    "seeds": [2027, 2028],
+    "epochs": 20,
+    "batch_size": 16,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0001,
+    "flow_steps_for_endpoint_losses": 8,
+    "metric_time_bins": [0.125, 0.375, 0.625, 0.875],
+    "target_metric_gradient_pressure": 0.25,
+    "target_endpoint_gradient_ratio": 0.25,
+    "max_gradient_norm": 1.0
+  },
+  "evaluation": {
+    "split": "validation",
+    "noise_repeats": 5,
+    "posterior_draws": 16,
+    "ode_steps": 16,
+    "seed": 7813
+  },
+  "arms": {
+    "A": "standard CFM",
+    "B": "CFM plus differentiable endpoint held-out Poisson deviance",
+    "C": "CFM plus static teacher endpoint measurement-sensitivity metric",
+    "D": "CFM plus teacher-adjoint transported measurement-sensitivity metric"
+  },
+  "constraints": {
+    "roi_masks_used_for_training": false,
+    "ground_truth_image_used_as_cfm_target": true,
+    "clinical_or_patient_data": false,
+    "training_started": false,
+    "test_split_used": false
+  },
+  "notes": [
+    "This pilot tests mask-free measurement losses on simulated phantom data; it does not yet test CFM training without image targets.",
+    "Count splits are independent Poisson draws conditional on the stored expected sinogram.",
+    "The same input/held-out count realization is used across arms for paired comparisons.",
+    "The core validation split has 48 cases; expand to the separate 960-case validation60 set only after a signal appears.",
+    "Only train and validation count splits are prepared; test data are untouched."
+  ]
+}
